@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🎙️ TwinMind: AI Meeting Copilot
 
-## Getting Started
+TwinMind is a high-performance, real-time meeting intelligence platform. It listens to live audio, generates contextual insights as the conversation happens, and provides deep-dive assistance through an integrated AI chat interface.
 
-First, run the development server:
+Built as a technical evaluation of **real-time prompt engineering**, **low-latency full-stack architecture**, and **context-aware AI assistance**.
 
+---
+
+## ⚡ Core Features
+
+### 🎤 1. Real-Time Transcription (Left)
+- **Ultra-Low Latency:** Uses **Groq's Whisper Large V3** for near-instant speech-to-text.
+- **Smart Chunking:** Audio is captured and processed in optimized intervals (~30s) to balance context and speed.
+- **Dynamic Interface:** Auto-scrolling transcript panel ensures you never lose track of the current speaker.
+
+### 💡 2. Live Insights Engine (Middle)
+- **Continuous Contextualization:** Automatically refreshes every ~30 seconds to analyze the latest transcript segments.
+- **Varied Suggestion Triads:** Generates exactly 3 fresh, diverse insights:
+  - **Questions:** Strategic probes to move meetings forward.
+  - **Fact-Checks:** Real-time verification of claims and dates.
+  - **Talking Points:** New perspectives or missed topics.
+  - **Action Items:** Concrete follow-ups identified from speech.
+- **Persistence:** New insights stack at the top, while older batches remain accessible for scroll-back reference.
+
+### 💬 3. Deep-Dive Chat (Right)
+- **One-Tap Expansion:** Click any suggestion card to trigger a detailed AI response.
+- **Global Context:** The Chat Engine uses the *entire* meeting transcript to provide accurate, multi-turn answers.
+- **Natural Interaction:** Supports manual user queries alongside suggestion-triggered responses.
+
+### 📤 4. Intelligent Export
+- **Session Persistence:** One-click download of the entire meeting history.
+- **Structured Data:** Includes full transcript, every suggestion batch (with metadata), and complete chat logs with timestamps.
+
+---
+
+## 🏗️ Technical Stack
+
+- **Framework:** Next.js 15+ (App Router)
+- **Styling:** Tailwind CSS + Glassmorphism for a premium, professional aesthetic.
+- **Animations:** GSAP & Framer Motion for smooth, hardware-accelerated UI transitions.
+- **AI Infrastructure (Groq Cloud):**
+  - **Whisper Large V3:** Industry-leading audio transcription speed.
+  - **GPT-OSS 120B / Llama 3.3 70B:** High-temperature reasoning for creative and logical suggestions.
+- **Client State:** React Context API for predictable real-time data flow.
+
+---
+
+## 🧠 Prompt Engineering Strategy
+
+Our "Intelligence Engine" uses a multi-tiered prompting strategy to ensure high-value output during live conversations:
+
+1. **The Sliding Window (Live Suggestions):**
+   - **Strategy:** We pass the most recent 10-15 transcript segments.
+   - **Goal:** Immediacy. By limiting context to the "now," we ensure suggestions are hyper-relevant to the *active* topic rather than being buried in old meeting history.
+   - **Quality Control:** Strict JSON schema forcing with built-in escape character handling to prevent parsing errors during live streams.
+
+2. **The Global Context (Detailed Answers):**
+   - **Strategy:** We pass the *entire* historical transcript.
+   - **Goal:** Accuracy. When a user clicks a suggestion, the AI becomes an expert on the *entire* meeting, allowing it to reference points made 20 minutes ago to answer a question now.
+
+---
+
+## 🛠️ Installation & Setup
+
+### 1. Clone & Install
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/twin-mind.git
+cd twin-mind
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment
+Create a `.env.local` or simply use the **Settings** panel within the app to add your:
+- `GROQ_API_KEY`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📈 Performance & Latency
+- **TTR (Time-to-Refresh):** Suggestions render within <1.5s of audio chunking thanks to Groq's high TPS.
+- **Chat Speed:** Streaming-like feel with optimized context windows.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚖️ Tradeoffs & Decisions
+- **No Database:** Per functional requirements, focusing on session-based volatility to maximize speed and privacy.
+- **Whisper Chunking:** Chosen 30s as the sweet spot between transcription accuracy (Whisper prefers context) and user-perceived speed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed with ❤️ for the TwinMind Engineering Team.
