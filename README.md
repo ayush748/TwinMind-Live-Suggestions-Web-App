@@ -91,4 +91,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 - **No Database:** Per functional requirements, focusing on session-based volatility to maximize speed and privacy.
 - **Whisper Chunking:** Chosen 30s as the sweet spot between transcription accuracy (Whisper prefers context) and user-perceived speed.
 
+## Video
+https://drive.google.com/file/d/1a83FtvW91x8M-Fk0IvNJNrTzvu1Kv6za/view?usp=sharing
+
 Developed with ❤️ for the TwinMind Engineering Team.
